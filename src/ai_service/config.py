@@ -26,8 +26,6 @@ class Settings(BaseSettings):
     # 【业务】：全局日志打印级别（DEBUG / INFO / WARNING / ERROR）
     log_level: str = "INFO"
 
-    # ⚠️【注意】：下面第 29 行和第 31 行重复定义了 `llm_api_key`，Python 类定义中同名属性后者会覆盖前者，可删掉一处冗余定义。
-    llm_api_key: str = ""
     # llm_secret: str = ""
     # 【业务】：调用阿里云百炼（或兼容 OpenAI 协议服务）的密钥
     # 【为什么这么写】：默认给空字符串而不是硬编码真实 Key，强制通过 `.env` 或环境变量注入，防止密钥泄露到 Git 仓库

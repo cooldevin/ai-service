@@ -146,7 +146,7 @@ class ExtractedProfile(BaseModel):
     name: str = ""
     age: int | None = None              # 允许为整数或空（文本未提及时模型填 null）
     role: str = ""
-    year_experience: int | None = None
+    years_experience: int | None = None
     target_direction: str = ""
 
 
@@ -180,7 +180,7 @@ async def chat_json(message: list[dict], temperature: float = 0.3) -> dict:
         # 【技术本意】：开启 JSON Mode，强制模型在解码阶段只输出语法合法的 JSON 对象。
         # ⚠️【语法 Bug 提示】：这里写成了逗号 `{"type","json_object"}`，在 Python 中这是集合（`set`）字面量而不是字典（`dict`），
         #    实际调用时会触发序列化/参数类型报错！正确写法应为冒号：`response_format={"type": "json_object"}`。
-        response_format= {"type","json_object"},
+        response_format= {"type":"json_object"},
 
     )
     duration_ms = (time.monotonic()-start)*1000

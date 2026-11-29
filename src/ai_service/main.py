@@ -259,9 +259,7 @@ class ExtractRequest(BaseModel):
     """结构化抽取请求体：传入一段待提取的自由文本（如简历片段、自我介绍）"""
     text: str = Field(min_length=1,max_length=2000)
 
-
-# ⚠️【小提示】：路径写成了 `/exact`（若本意是“抽取 extract”，可能是拼写笔误，但改动路径会影响前端调用约定，此处保持原样）
-@app.post("/exact",response_model=ExtractedProfile)
+@app.post("/extract",response_model=ExtractedProfile)
 async def extract_endpoint(req: ExtractRequest):
     """
     【业务】：非结构化文本 -> 结构化 JSON 画像抽取接口（典型企业级 AI 落地场景：表单自动填充、简历解析、工单分类）。
