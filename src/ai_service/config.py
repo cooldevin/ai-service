@@ -33,10 +33,10 @@ class Settings(BaseSettings):
 
     # 【业务】：大模型接口的基础地址，这里指向阿里云百炼提供的 OpenAI 兼容网关
     # 【为什么这么写】：国内很多大模型（百炼 Qwen、DeepSeek 等）都兼容 OpenAI 接口协议，只需替换 `base_url` 就能复用官方 `openai` SDK，无需换 SDK
-    llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    llm_base_url: str = "https://api.deepseek.com"
 
     # 【业务】：默认选用的大模型名称（通义千问 Plus）
-    llm_model: str = "qwen-plus"
+    llm_model: str = "deepseek-flash"
 
     # 【业务】：输入（Prompt）与输出（Completion）每百万 Token 的人民币单价，用于可观测性成本估算
     # 【技术】：声明为 `float` 类型，即使 `.env` 里写成字符串 `"0.8"`，Pydantic 也会自动转换成浮点数 `0.8`
