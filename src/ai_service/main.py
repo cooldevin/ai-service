@@ -216,7 +216,9 @@ class ChatResponse(BaseModel):
     output_tokens: int
     duration_ms: int
 
-
+_llm_sem = asyncio.Semaphore(5)
+async with _llm_sem:
+result = await chat_resilient(messages)
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(req: ChatRequest):
     """

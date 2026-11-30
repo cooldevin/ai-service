@@ -26,6 +26,9 @@ from ai_service.config import settings
 
 from pydantic import BaseModel, Field, ValidationError
 
+import asyncio, random
+from openai import APIStatusError, APITimeoutError, APIConnectionError
+
 # 创建命名 Logger（名称带层级 `ai-service.llm`），会自动继承根 logger `ai-service` 的级别和格式，同时在日志里能区分出是哪个模块打的日志
 logger = logging.getLogger("ai-service.llm")
 
@@ -34,7 +37,12 @@ logger = logging.getLogger("ai-service.llm")
 _client: AsyncOpenAI | None = None
 
 
-def get_client() -> AsyncOpenAI:
+def get_client() -> AsyncOpenAI(
+    api_key=settings.llm_api_key,
+    base_url = settings.llm_base_url,
+    timeout=30.0,
+    max_retries = 0
+):
     """
     【业务含义】：获取大模型异步客户端（懒加载单例）。
     【为什么这么写（懒加载 Lazy Initialization）】：
@@ -136,11 +144,33 @@ async def chat_stream(messages: list[dict], temperature: float = 0.7, max_tokens
             )
 
 
+RETRYABLE = (APITimeoutError, APIConnectionError)
+
+async def chat_resilient(messages, temperature=0.7, max_attempts=3) -> dict:
+    """超时 + 指数退避重试 + 失败降级，主通道不行就体面失败。"""
+    last_err = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return await chat(messages, temperature=temperature)
+        except APIStatusError as e:
+            last_err = e
+            if not (e.status_code == 429 or e.status_code >= 500):
+                raise
+        except RETRYABLE as e:
+            last_err = e
+        if attempt < max_attempts:
+            wait = 2 ** (attempt - 1) + random.uniform(0, 0.5)
+            logger.warning("llm_retry attempt=%s wait=%.1fs err=%s", attempt, wait, last_err)
+            await asyncio.sleep(wait)
+    raise RuntimeError(f"模型调用重试 {max_attempts} 次仍失败: {last_err}")
+
+
+
+
 class ExtractedProfile(BaseModel):
     """
     【业务含义】：从一段非结构化自我介绍文本中抽取出的“用户画像”标准数据结构。
     【技术含义】：继承 Pydantic `BaseModel`，既用于校验大模型吐出的 JSON 字段类型是否合法，也直接作为 FastAPI 接口的响应 Schema。
-    ⚠️【潜在字段名不一致提示】：下面字段名叫 `year_experience`（单数），而 `main.py` `/exact` 接口的提示词里写的是 `years_experience`（复数），
        会导致模型返回的 `years_experience` 无法赋给 `year_experience`（该字段保持默认值 `None`）。建议两边统一字段名。
     """
     name: str = ""
