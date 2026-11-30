@@ -39,9 +39,16 @@ class Settings(BaseSettings):
     llm_model: str = "deepseek-flash"
 
     # 【业务】：输入（Prompt）与输出（Completion）每百万 Token 的人民币单价，用于可观测性成本估算
-    # 【技术】：声明为 `float` 类型，即使 `.env` 里写成字符串 `"0.8"`，Pydantic 也会自动转换成浮点数 `0.8`
-    llm_price_input_per_1m: float = 0.0   # 每百万输入 token 单价（元），去百炼控制台价格页查了填，不填就只记 token
-    llm_price_output_per_1m: float = 0.0  # 每百万输出 token 单价（元）
+    # 【技术】：声明为 `float` 类型，即使 `.env` 里写成字符串 `"2.0"`，Pydantic 也会自动转换成浮点数 `2.0`
+    # DeepSeek-V4.1-Flash-1017（deepseek-flash）：
+    #   输入（缓存未命中）：空闲 1.0 元 / 高峰 2.0 元；输入（缓存命中）：空闲 0.02 元 / 高峰 0.04 元
+    #   输出：空闲 4.0 元 / 高峰 8.0 元
+    # DeepSeek-V4-Pro-0813：
+    #   输入（缓存未命中）：空闲 4.5 元 / 高峰 9.0 元；输入（缓存命中）：空闲 0.15 元 / 高峰 0.30 元
+    #   输出：空闲 13.5 元 / 高峰 27.0 元
+    # 默认按当前模型 deepseek-flash 缓存未命中高峰时段单价（保守上限）配置，可在 .env 中按需覆盖
+    llm_price_input_per_1m: float = 2.0   # 每百万输入 token 单价（元）
+    llm_price_output_per_1m: float = 8.0  # 每百万输出 token 单价（元）
 
 
 # 【技术含义】：模块级单例（Module-level Singleton）。

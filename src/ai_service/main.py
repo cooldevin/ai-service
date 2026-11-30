@@ -229,8 +229,12 @@ async def chat_endpoint(req: ChatRequest):
         {"role": "system", "content": req.system},
         {"role": "user", "content": req.message},
     ]
-    return await llm.chat(messages, temperature=req.temperature)
-
+#     return await llm.chat(messages, temperature=req.temperature)
+    try:
+        async with _llm_sem:
+            return await llm.chat_resilient(messages,temperature)
+    except RuntimeError:
+        raise HTTPException(status_code.503.detail="模型暂时不可用，请稍后重试")
 
 @app.post("/chat/stream")
 async def chat_stream_endpoint(req: ChatRequest):
