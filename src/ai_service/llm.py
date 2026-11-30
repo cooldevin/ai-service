@@ -47,7 +47,7 @@ def get_client() -> AsyncOpenAI:
     if _client is None:
         if not settings.llm_api_key:
             # 快速失败（Fail-Fast）：给出明确中文排障提示，而不是让 SDK 报晦涩的鉴权异常
-            raise RuntimeError("LLM_API_KEY 未配置：先在 .env 里填上百炼 Key")
+            raise RuntimeError("LLM_API_KEY 未配置：先在 .env 里填上deepseek Key")
         _client = AsyncOpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
     return _client
 
@@ -178,7 +178,6 @@ async def chat_json(message: list[dict], temperature: float = 0.3) -> dict:
         messages=message,
         temperature=temperature,
         # 【技术本意】：开启 JSON Mode，强制模型在解码阶段只输出语法合法的 JSON 对象。
-        # ⚠️【语法 Bug 提示】：这里写成了逗号 `{"type","json_object"}`，在 Python 中这是集合（`set`）字面量而不是字典（`dict`），
         #    实际调用时会触发序列化/参数类型报错！正确写法应为冒号：`response_format={"type": "json_object"}`。
         response_format= {"type":"json_object"},
 

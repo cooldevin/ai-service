@@ -18,7 +18,6 @@ from ai_service.config import settings
 import asyncio
 import json
 from fastapi.responses import StreamingResponse
-# ⚠️【提示】：下面第 23 行重复导入了 `BaseModel, Field`（第 15 行已导入），不影响运行但可清理。
 from pydantic import BaseModel, Field
 from ai_service import llm
 from ai_service.llm import ExtractedProfile
