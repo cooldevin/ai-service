@@ -9,6 +9,8 @@ Web 接口入口与路由控制层（Controller / Router Layer）
 
 # main.py
 import time
+
+import temperature
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ValidationError
@@ -216,9 +218,10 @@ class ChatResponse(BaseModel):
     output_tokens: int
     duration_ms: int
 
+
 _llm_sem = asyncio.Semaphore(5)
-async with _llm_sem:
-result = await chat_resilient(messages)
+
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(req: ChatRequest):
     """
@@ -229,76 +232,75 @@ async def chat_endpoint(req: ChatRequest):
         {"role": "system", "content": req.system},
         {"role": "user", "content": req.message},
     ]
-#     return await llm.chat(messages, temperature=req.temperature)
+    #     return await llm.chat(messages, temperature=req.temperature)
     try:
         async with _llm_sem:
-            return await llm.chat_resilient(messages,temperature)
+            return await llm.chat_resilient(messages, temperature)
     except RuntimeError:
-        raise HTTPException(status_code.503.detail="模型暂时不可用，请稍后重试")
+        raise HTTPException(status_code=503, detail = "模型暂时不可用，请稍后重试")
 
-@app.post("/chat/stream")
-async def chat_stream_endpoint(req: ChatRequest):
-    r"""
-    【业务】：SSE（Server-Sent Events）流式 AI 对话接口，实现前端“逐字蹦出”的打字机体验。
-    【技术含义 & 为什么这么写】：
-    1. SSE 协议格式要求每条消息以 `data: ` 开头、以双换行 `\n\n` 结尾；
-    2. 为什么要把 `piece` 包一层 `json.dumps({'content': piece}, ensure_ascii=False)`：
-       如果 `piece` 本身含有换行符 `\n`，裸文本直接拼会破坏 SSE 的 `\n\n` 帧边界导致前端解析断行错乱！包成单行 JSON 字符串最稳妥，`ensure_ascii=False` 让中文直接明文输出而不转义成 `\u4f60`；
-    3. 最后发一条行业通用的 `data: [DONE]\n\n` 哨兵帧，通知前端流已正常结束；
-    4. `StreamingResponse(..., media_type="text/event-stream")` 保持 HTTP 长连接不断开，消费内部异步生成器 `gen()` 边产边推。
-    """
-    messages = [
-        {"role": "system", "content": req.system},
-        {"role": "user", "content": req.message},
-    ]
+    @app.post("/chat/stream")
+    async def chat_stream_endpoint(req: ChatRequest):
+        r"""
+        【业务】：SSE（Server-Sent Events）流式 AI 对话接口，实现前端“逐字蹦出”的打字机体验。
+        【技术含义 & 为什么这么写】：
+        1. SSE 协议格式要求每条消息以 `data: ` 开头、以双换行 `\n\n` 结尾；
+        2. 为什么要把 `piece` 包一层 `json.dumps({'content': piece}, ensure_ascii=False)`：
+           如果 `piece` 本身含有换行符 `\n`，裸文本直接拼会破坏 SSE 的 `\n\n` 帧边界导致前端解析断行错乱！包成单行 JSON 字符串最稳妥，`ensure_ascii=False` 让中文直接明文输出而不转义成 `\u4f60`；
+        3. 最后发一条行业通用的 `data: [DONE]\n\n` 哨兵帧，通知前端流已正常结束；
+        4. `StreamingResponse(..., media_type="text/event-stream")` 保持 HTTP 长连接不断开，消费内部异步生成器 `gen()` 边产边推。
+        """
+        messages = [
+            {"role": "system", "content": req.system},
+            {"role": "user", "content": req.message},
+        ]
 
-    async def gen():
-        async for piece in llm.chat_stream(messages, temperature=req.temperature):
-            yield f"data: {json.dumps({'content': piece}, ensure_ascii=False)}\n\n"
-        yield "data: [DONE]\n\n"
+        async def gen():
+            async for piece in llm.chat_stream(messages, temperature=req.temperature):
+                yield f"data: {json.dumps({'content': piece}, ensure_ascii=False)}\n\n"
+            yield "data: [DONE]\n\n"
 
-    return StreamingResponse(gen(), media_type="text/event-stream")
+        return StreamingResponse(gen(), media_type="text/event-stream")
 
+    class ExtractRequest(BaseModel):
+        """结构化抽取请求体：传入一段待提取的自由文本（如简历片段、自我介绍）"""
+        text: str = Field(min_length=1, max_length=2000)
 
-class ExtractRequest(BaseModel):
-    """结构化抽取请求体：传入一段待提取的自由文本（如简历片段、自我介绍）"""
-    text: str = Field(min_length=1,max_length=2000)
+    @app.post("/extract", response_model=ExtractedProfile)
+    async def extract_endpoint(req: ExtractRequest):
+        """
+        【业务】：非结构化文本 -> 结构化 JSON 画像抽取接口（典型企业级 AI 落地场景：表单自动填充、简历解析、工单分类）。
+        【为什么捕获异常返回 502 Bad Gateway】：
+        大模型属于本服务依赖的“上游网关/外部服务”。当模型输出格式崩坏（`JSONDecodeError`）或字段类型不符合 `ExtractedProfile` 契约（`ValidationError`）时，
+        既不是客户端传参错（4xx），也不是我方代码空指针（500），按 HTTP 语义返回 `502 Bad Gateway` 最准确。
+        """
+        messages = [
+            {"role": "system",
+             "content": "你是一个信息抽取助手。只返回 JSON，不要加任何解释文字。字段：name（姓名）、age（年龄数字，没有就写 null）、role（当前职业）、years_experience（工作年限数字，没有就写 null）、target_direction（目标方向）。"},
+            {"role": "user", "content": req.text},
+        ]
+        try:
+            data = await llm.chat_json(messages, temperature=0.3)
+            # `ExtractedProfile(**data)` 将解析出的字典解包传给 Pydantic 模型做二次强类型校验与默认值补全
+            return ExtractedProfile(**data)
+        except (json.JSONDecodeError, ValidationError) as e:
+            raise HTTPException(status_code=502, detail=f"模型输出接口不符：{e}")
 
-@app.post("/extract",response_model=ExtractedProfile)
-async def extract_endpoint(req: ExtractRequest):
-    """
-    【业务】：非结构化文本 -> 结构化 JSON 画像抽取接口（典型企业级 AI 落地场景：表单自动填充、简历解析、工单分类）。
-    【为什么捕获异常返回 502 Bad Gateway】：
-    大模型属于本服务依赖的“上游网关/外部服务”。当模型输出格式崩坏（`JSONDecodeError`）或字段类型不符合 `ExtractedProfile` 契约（`ValidationError`）时，
-    既不是客户端传参错（4xx），也不是我方代码空指针（500），按 HTTP 语义返回 `502 Bad Gateway` 最准确。
-    """
-    messages = [
-        {"role": "system", "content": "你是一个信息抽取助手。只返回 JSON，不要加任何解释文字。字段：name（姓名）、age（年龄数字，没有就写 null）、role（当前职业）、years_experience（工作年限数字，没有就写 null）、target_direction（目标方向）。"},
-        {"role": "user", "content": req.text},
-    ]
-    try:
-        data = await llm.chat_json(messages,temperature=0.3)
-        # `ExtractedProfile(**data)` 将解析出的字典解包传给 Pydantic 模型做二次强类型校验与默认值补全
-        return ExtractedProfile(**data)
-    except (json.JSONDecodeError,ValidationError) as e:
-        raise HTTPException(status_code=502,detail=f"模型输出接口不符：{e}")
+    class ChatToolsResponse(BaseModel):
+        """工具调用对话响应体：除最终回复外，额外返回 `used_tools` 列表，透明展示模型背后调用了哪些工具及参数"""
+        reply: str
+        used_tools: list[dict] = []
 
-
-class ChatToolsResponse(BaseModel):
-    """工具调用对话响应体：除最终回复外，额外返回 `used_tools` 列表，透明展示模型背后调用了哪些工具及参数"""
-    reply: str
-    used_tools: list[dict] = []
-
-
-@app.post("/chat/tools", response_model=ChatToolsResponse)
-async def chat_tools_endpoint(req: ChatRequest):
-    """
-    【业务】：支持联网查天气与精确四则运算的智能助手接口。
-    【为什么 System Prompt 要强调“不要自己编天气、不要自己心算”】：
-    进一步降低模型“幻觉自信（明知有工具却强行靠记忆瞎猜）”的概率，引导模型积极触发 Function Calling。
-    """
-    messages = [
-        {"role": "system", "content": "你是一个有帮助的助手，用中文回答。需要查天气或算数时调用工具，不要自己编天气、不要自己心算。"},
-        {"role": "user", "content": req.message},
-    ]
-    return await llm.chat_with_tools(messages)
+    @app.post("/chat/tools", response_model=ChatToolsResponse)
+    async def chat_tools_endpoint(req: ChatRequest):
+        """
+        【业务】：支持联网查天气与精确四则运算的智能助手接口。
+        【为什么 System Prompt 要强调“不要自己编天气、不要自己心算”】：
+        进一步降低模型“幻觉自信（明知有工具却强行靠记忆瞎猜）”的概率，引导模型积极触发 Function Calling。
+        """
+        messages = [
+            {"role": "system",
+             "content": "你是一个有帮助的助手，用中文回答。需要查天气或算数时调用工具，不要自己编天气、不要自己心算。"},
+            {"role": "user", "content": req.message},
+        ]
+        return await llm.chat_with_tools(messages)
