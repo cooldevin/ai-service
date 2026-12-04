@@ -169,5 +169,5 @@ ys = [10, 20, 30]
 sum_xy = [x+y for x,y in zip(xs,ys)]
 print(sum_xy)
 
-for i in range(5):
-    print((i+1)*(i+1))
+for i in range(1,6):
+    print(i*i)
