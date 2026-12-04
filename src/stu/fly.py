@@ -1,4 +1,3 @@
-from audioop import avg
 from statistics import mean, geometric_mean, harmonic_mean
 
 name = "张三"
@@ -40,11 +39,11 @@ print(email_trim_lower)
 print("======列表======")
 scores = [65, 92, 78, 92, 55]
 # 打印第一个和最后一个
-print(scores[0],scores[-1])
+print(scores[0], scores[-1])
 scores.sort()
 print(scores)
 print("=============")
-print(len(scores),max(scores),min(scores),sum(scores))
+print(len(scores), max(scores), min(scores), sum(scores))
 # 求平均数
 # 算数平均
 print(mean(scores))
@@ -68,17 +67,17 @@ nums = [10, 20, 30, 40, 50]，取出最后两个组成新列表打印。
 给 names = ["c", "a", "b"] 排序后，再往末尾加一个 "d"，打印整个列表。
 a = [1, 2]、b = [3, 4]，合并成 [1, 2, 3, 4] 打印（注意别写成 [[1,2],[3,4]]，想想 append 和 extend 的区别）。
 """
-nums = [10,20,30,40,50]
-print(nums[-1],nums[-2])
-names = ["c","a","b"]
+nums = [10, 20, 30, 40, 50]
+print(nums[-2:])
+names = ["c", "a", "b"]
+names.sort()
 names.append("d")
 print(names)
 
-a = [1,2]
-b = [3,4]
+a = [1, 2]
+b = [3, 4]
 a.extend(b)
 print(a)
-
 
 print("============以下为列表推导式=============")
 words = ["java", "go", "python", "rust", "c"]
@@ -91,9 +90,84 @@ prices = [10, 25, 8, 40]，用推导式把每个价格打八折，生成新列�
 names = ["张三", "李四", "王五"]，用推导式生成 ["第1位：张三", "第2位：李四", "第3位：王五"]（提示：需要下标，用 enumerate，第 7 组细讲，先试着写，写不出查一下）
 """
 nums = [1, 2, 3, 4, 5, 6]
-new_nums = [ n for n in nums if n % 2 == 0 ]
+new_nums = [n for n in nums if n % 2 == 0]
 print(new_nums)
 prices = [10, 25, 8, 40]
-new_prices = [p*0.8 for p in prices]
+new_prices = [p * 0.8 for p in prices]
 print(new_prices)
 names = ["张三", "李四", "王五"]
+indexes = enumerate(names)
+index_t = [f"第{i + 1}位：{n} " for i, n in indexes]
+print(index_t)
+
+print("==========dict============")
+
+user = {"name":"Devin","city":"上海","age":28}
+user.get("name")
+print(user.get("name","未知"))
+print(user.get("email","无"))
+name = user["name"]
+print(name)
+
+
+"""
+建一个 dict 存书：书名 "三体"、作者 "刘慈欣"、价格 59.0，然后打印作者。
+counts = {"a": 3, "b": 1}，把 "a" 的值加 1，把 "c" 设为 5，打印整个 dict。
+cfg = {"host": "localhost"}，安全取出 "port"，没有就用 8080，打印出来（不能报错）
+"""
+print("============dict进阶 set===========")
+
+books = {"book_name":"三体","author":"刘慈欣","price":59.0}
+print(books["author"])
+counts = {"a": 3, "b": 1}
+counts["a"] = counts["a"]+1
+counts["c"] = 5
+print(counts)
+
+nums = [1,22,22,33,44,33,77,22,99]
+print(len(set(nums)))
+evens = [n for n in nums if n % 2==0]
+print(evens)
+
+"""
+16.emails = ["a@x.com", "b@x.com", "a@x.com"]，求不重复的邮箱个数。
+17.用字典推导式把 {"a": 1, "b": 2, "c": 3} 变成值翻倍的新 dict。
+数一下 "hello world" 里每个字母出现几次（空格也算），用 get 模式自己写
+"""
+
+emails = ["a@x.com", "b@x.com", "a@x.com"]
+size = len(set(emails))
+print(f"不重复邮箱个数:{size}")
+
+hello_str = "hello world"
+hello = [h for h in hello_str]
+count_h = {}
+for h in hello_str:
+    count_h[h] = count_h.get(h,0)+1
+"""
+🌟🌟🌟🌟🌟🌟🌟🌟🌟
+核心逻辑‌：count_h.get(h, 0) 会取当前字符的计数，如果字符还没出现过，就返回默认值 0，然后加 1 写入字典。
+"""
+print(count_h)
+
+print("===========循环===========")
+"""
+19.用 enumerate 打印 ["a", "b", "c"]，格式：0:a、1:b、2:c。
+20.xs = [1, 2, 3]、ys = [10, 20, 30]，用 zip 打印每对的和：11、22、33。
+21.用 range 和循环打印 1 到 5 的平方，每个一行。
+"""
+
+abc = ["a", "b", "c"]
+abc_map = {}
+for index,value in enumerate(abc):
+    abc_map[index] =value
+print(abc_map)
+
+xs = [1, 2, 3]
+ys = [10, 20, 30]
+
+sum_xy = [x+y for x,y in zip(xs,ys)]
+print(sum_xy)
+
+for i in range(5):
+    print((i+1)*(i+1))
