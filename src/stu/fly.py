@@ -1,3 +1,4 @@
+import math
 from statistics import mean, geometric_mean, harmonic_mean
 
 name = "张三"
@@ -102,13 +103,12 @@ print(index_t)
 
 print("==========dict============")
 
-user = {"name":"Devin","city":"上海","age":28}
+user = {"name": "Devin", "city": "上海", "age": 28}
 user.get("name")
-print(user.get("name","未知"))
-print(user.get("email","无"))
+print(user.get("name", "未知"))
+print(user.get("email", "无"))
 name = user["name"]
 print(name)
-
 
 """
 建一个 dict 存书：书名 "三体"、作者 "刘慈欣"、价格 59.0，然后打印作者。
@@ -117,16 +117,16 @@ cfg = {"host": "localhost"}，安全取出 "port"，没有就用 8080，打印�
 """
 print("============dict进阶 set===========")
 
-books = {"book_name":"三体","author":"刘慈欣","price":59.0}
+books = {"book_name": "三体", "author": "刘慈欣", "price": 59.0}
 print(books["author"])
 counts = {"a": 3, "b": 1}
-counts["a"] = counts["a"]+1
+counts["a"] = counts["a"] + 1
 counts["c"] = 5
 print(counts)
 
-nums = [1,22,22,33,44,33,77,22,99]
+nums = [1, 22, 22, 33, 44, 33, 77, 22, 99]
 print(len(set(nums)))
-evens = [n for n in nums if n % 2==0]
+evens = [n for n in nums if n % 2 == 0]
 print(evens)
 
 """
@@ -143,7 +143,7 @@ hello_str = "hello world"
 hello = [h for h in hello_str]
 count_h = {}
 for h in hello_str:
-    count_h[h] = count_h.get(h,0)+1
+    count_h[h] = count_h.get(h, 0) + 1
 """
 🌟🌟🌟🌟🌟🌟🌟🌟🌟
 核心逻辑‌：count_h.get(h, 0) 会取当前字符的计数，如果字符还没出现过，就返回默认值 0，然后加 1 写入字典。
@@ -159,15 +159,194 @@ print("===========循环===========")
 
 abc = ["a", "b", "c"]
 abc_map = {}
-for index,value in enumerate(abc):
-    abc_map[index] =value
+for index, value in enumerate(abc):
+    abc_map[index] = value
 print(abc_map)
 
 xs = [1, 2, 3]
 ys = [10, 20, 30]
 
-sum_xy = [x+y for x,y in zip(xs,ys)]
+sum_xy = [x + y for x, y in zip(xs, ys)]
 print(sum_xy)
 
-for i in range(1,6):
-    print(i*i)
+for i in range(1, 6):
+    print(i * i)
+
+print("========函數===========")
+"""
+22.写函数 is_adult(age)，返回是否 >= 18，调用两次验证。
+23.写函数 rect(w, h)，同时返回周长和面积，用两个变量接住打印。
+24.写函数 join_names(names, sep=",")，把列表拼成字符串，默认用逗号，调用时试一次默认、一次传 sep="|"。
+"""
+
+
+def is_adult(age):
+    return age >= 18
+
+
+print(is_adult(20))
+print(is_adult(16))
+
+
+def rect(w, h):
+    return w * h
+
+
+print(rect(2, 3))
+
+
+def join_names(names, seq=","):
+    return seq.join(names)
+
+
+names = ["a", "b", "c"]
+print(join_names(names))
+print(join_names(names, "|"))
+
+print("=====条件、真值==========")
+print("有货" if "" else "缺货")
+
+"""
+25.写 sign(n)：正数返回 "正"，负数返回 "负"，0 返回 "零"（用 if/elif/else）。
+26.用三元一行写：msg = ...，当 name = "" 时 msg 是 "匿名"，否则是 name 本身（提示：三元里条件直接写 name 就行，想想为什么）。
+判断 x = None 时打印 "空"，x = [1] 时打印 "非空"，用一个 if 写完两个分支
+"""
+
+
+def sign(n: int):
+    if n > 0:
+        return "正"
+    elif n < 0:
+        return "负"
+    else:
+        return "零"
+
+
+print(sign(18))
+print(sign(-18))
+print(sign(0))
+name = "Max"
+print("匿名" if "" else name)
+
+
+def verify_none(x):
+    if x is None:
+        print("空")
+    elif x == [1]:
+        print("非空")
+
+
+verify_none([1])
+
+print("=========异常处理==========")
+
+
+def parse_age(_age):
+    try:
+        age = int(_age)
+    except ValueError:
+        return -1
+    if age < 0:
+        raise ValueError("年龄不能为负")
+    return age
+
+
+print(parse_age(29))
+print(parse_age("dasdas"))
+# print(parse_age(-1))
+"""
+28.写 safe_div(a, b)：b 为 0 时返回 None，不许程序崩（想想抓 ZeroDivisionError 还是先 if 判断，两种都写一下，体会区别）。
+29.写 get_first(items)：列表为空时 raise ValueError("列表为空")，否则返回第一个元素。
+把第 1 题改成：除零时不是返回 None，而是 raise 一个带说明的 ValueError，调用处再 try 住打印说明
+"""
+
+
+def save_div(a, b):
+    try:
+        c = a / b
+    except ZeroDivisionError:
+        return None
+    return c
+
+
+def save_div2(a, b):
+    if b == 0:
+        raise ValueError("除数不能为0")
+    return a / b
+
+
+try:
+    print(save_div2(4, 0))
+except ValueError as e:
+    print(e)
+
+
+def get_first(items):
+    if items is None:
+        raise ValueError("列表为空")
+    else:
+        return items[0]
+
+
+# print(get_first(None))
+print(get_first([1, 2, 3]))
+
+print("==============类与 dataclass===========")
+
+
+class User:
+    def __init__(self, username, age):
+        self.username = username
+        self.age = age
+
+    def intro(self):
+        return f"{self.username},{self.age}岁"
+
+
+u = User("Mike", 22)
+print(u.intro())
+
+from dataclasses import dataclass
+
+
+@dataclass
+class Book:
+    title: str
+    price: float
+
+
+b = Book("西游记", 20.4)
+
+print(b)
+print(b == Book("西游记", 20.4))
+
+"""
+31.用普通 class 写一个 Dog：字段 name，方法 bark() 返回 "旺旺，我是{name}"，建一个对象调用。
+32.用 dataclass 写 Point(x, y)，建两个点打印，验证自动 toString。
+给第 2 题的 Point 加一个普通方法 dist() 返回到原点的距离（提示：dataclass 里也能写方法，和普通类一样）
+"""
+
+
+class Dog:
+    def __init__(self, dog_name):
+        self.dog_name = dog_name
+
+    def bark(self):
+        return f"旺旺，我是{self.dog_name}"
+
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+    def print_point(self):
+        print(f"打印两个点，x = {self.x} y = {self.y}")
+
+    def dist(self):
+        return math.hypot(self.x, self.y)
+
+
+p = Point(2, 3)
+dis = p.dist()
+print(dis)
