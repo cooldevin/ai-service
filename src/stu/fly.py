@@ -129,6 +129,10 @@ print(len(set(nums)))
 evens = [n for n in nums if n % 2 == 0]
 print(evens)
 
+cfg = {"host": "localhost"}
+port = cfg.get("port",8080)
+print(port)
+
 """
 16.emails = ["a@x.com", "b@x.com", "a@x.com"]，求不重复的邮箱个数。
 17.用字典推导式把 {"a": 1, "b": 2, "c": 3} 变成值翻倍的新 dict。
@@ -189,14 +193,14 @@ print(is_adult(16))
 
 
 def rect(w, h):
-    return w * h
+    return 2*(w+h),w * h
 
 
 print(rect(2, 3))
 
 
-def join_names(names, seq=","):
-    return seq.join(names)
+def join_names(names, sep=","):
+    return sep.join(names)
 
 
 names = ["a", "b", "c"]
@@ -226,13 +230,13 @@ print(sign(18))
 print(sign(-18))
 print(sign(0))
 name = "Max"
-print("匿名" if "" else name)
+print(name if name else "匿名")
 
 
 def verify_none(x):
     if x is None:
         print("空")
-    elif x == [1]:
+    elif x :
         print("非空")
 
 
