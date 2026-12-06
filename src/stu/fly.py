@@ -130,7 +130,7 @@ evens = [n for n in nums if n % 2 == 0]
 print(evens)
 
 cfg = {"host": "localhost"}
-port = cfg.get("port",8080)
+port = cfg.get("port", 8080)
 print(port)
 
 """
@@ -148,6 +148,10 @@ hello = [h for h in hello_str]
 count_h = {}
 for h in hello_str:
     count_h[h] = count_h.get(h, 0) + 1
+
+ori = {"a": 1, "b": 2, "c": 3}
+act = ({k: v * 2 for k, v in ori.items()})
+print(act)
 """
 🌟🌟🌟🌟🌟🌟🌟🌟🌟
 核心逻辑‌：count_h.get(h, 0) 会取当前字符的计数，如果字符还没出现过，就返回默认值 0，然后加 1 写入字典。
@@ -193,7 +197,7 @@ print(is_adult(16))
 
 
 def rect(w, h):
-    return 2*(w+h),w * h
+    return 2 * (w + h), w * h
 
 
 print(rect(2, 3))
@@ -234,9 +238,10 @@ print(name if name else "匿名")
 
 
 def verify_none(x):
-    if x is None:
+    # if x is None or x == []:
+    if not x:
         print("空")
-    elif x :
+    elif x:
         print("非空")
 
 
@@ -265,7 +270,7 @@ print(parse_age("dasdas"))
 """
 
 
-def save_div(a, b):
+def safe_div(a, b):
     try:
         c = a / b
     except ZeroDivisionError:
@@ -273,23 +278,27 @@ def save_div(a, b):
     return c
 
 
-def save_div2(a, b):
+def safe_div2(a, b):
     if b == 0:
         raise ValueError("除数不能为0")
     return a / b
 
 
 try:
-    print(save_div2(4, 0))
+    print(safe_div2(4, 0))
 except ValueError as e:
     print(e)
 
-
+"""
+🌟🌟🌟🌟🌟🌟🌟🌟🌟
+if not是 Python 中用来对条件取反的语句‌，当条件为假时执行代码块，常用于检查变量是否为空或假值。‌
+"""
 def get_first(items):
-    if items is None:
+    if not items:
         raise ValueError("列表为空")
-    else:
-        return items[0]
+    return items[0]
+    # else:
+    #     return items[0]
 
 
 # print(get_first(None))
@@ -337,6 +346,10 @@ class Dog:
 
     def bark(self):
         return f"旺旺，我是{self.dog_name}"
+
+
+d = Dog("旺财")
+print(d.bark())
 
 
 @dataclass
