@@ -420,3 +420,44 @@ print(tmp_json3)
 """
 
 print("=====模块与导入========")
+
+
+
+print("=====标准库========")
+
+
+from collections import Counter,defaultdict
+
+text = "the quick brown fox jumps over the lazy dog the dog"
+print(Counter(text.split()).most_common(3))
+num_count = [1,1,22,22,33,33,33]
+
+print(Counter(num_count).most_common(1))
+
+value_c = [("a", 1), ("b", 2), ("a", 3)]
+
+groups = defaultdict(list)
+
+for k,v in value_c:
+    groups[k].append(v)
+
+print(dict(groups))
+
+# scores = [("张三", 85), ("李四", 92), ("王五", 78)]，用 sorted 按分数从高到低排，打印结果
+
+scores = [("张三", 85), ("李四", 92), ("王五", 78)]
+result = sorted(scores, key=lambda x: x[1], reverse=True)
+"""
+key=lambda x: x[1] 指定按元组的第 2 个元素（分数）排序。
+reverse=True 表示降序（从高到低）。
+sorted() 会返回新列表，不会修改原来的 scores
+"""
+print(result)
+
+print("==========================")
+"""
+43.写协程 say(word, delay)：等 delay 秒后打印 word；用 gather 同时跑 say("你好", 1) 和 say("世界", 2)，看打印顺序和总耗时。
+44.把第 1 题改成串行 await 两个，比较总耗时差多少。
+故意把 await asyncio.sleep(1) 的 await 去掉，运行看它报什么警告——认识“协程没 await 不执行”这个最常见的坑的脸
+"""
+

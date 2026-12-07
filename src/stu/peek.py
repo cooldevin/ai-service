@@ -1,0 +1,1 @@
+from ai_service.rag import demo_import
