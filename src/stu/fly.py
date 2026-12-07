@@ -293,6 +293,8 @@ except ValueError as e:
 🌟🌟🌟🌟🌟🌟🌟🌟🌟
 if not是 Python 中用来对条件取反的语句‌，当条件为假时执行代码块，常用于检查变量是否为空或假值。‌
 """
+
+
 def get_first(items):
     if not items:
         raise ValueError("列表为空")
@@ -367,3 +369,54 @@ class Point:
 p = Point(2, 3)
 dis = p.dist()
 print(dis)
+
+print("======文件与JSON========")
+
+from pathlib import Path
+import json
+
+# text = Path("a.txt").read_text(encoding="utf-8")
+# Path("b.txt").write_text(text,encoding="utf-8")
+cfg = {"host": "localhost", "port": 8080}
+BASE_DIR = Path(__file__).resolve().parent
+cfg_path = BASE_DIR / "cfg.json"
+
+cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+print("写入到:", cfg_path)
+back = json.loads(cfg_path.read_text(encoding="utf-8"))
+print(back["port"])
+
+"""34.把 ["苹果", "香蕉"] 存成 JSON 文件，再读回来打印第二个元素。
+35.逐行读一个文本文件并打印每行行号+内容（提示：for i, line in enumerate(Path(...).read_text(encoding="utf-8").splitlines(), 1)，先照这个思路自己写）。
+36.把 dict {"a": 1} 用 dumps 打印两次：一次默认、一次 ensure_ascii=False 且内容换成中文 {"名字": "张三"}，亲眼看差别。"""
+
+food =  ["苹果", "香蕉"]
+food_path = BASE_DIR / "food.json"
+food_path.write_text(json.dumps(food,ensure_ascii=False,indent=2),encoding="utf-8")
+food_json =   json.loads(food_path.read_text(encoding="utf-8"))
+print(food_json)
+
+for i, line in enumerate(food_path.read_text(encoding="utf-8").splitlines(), 1):
+    print(f"行号：{i}")
+    print(f"内容：{line}")
+
+dict1 =  {"a": 1}
+tmp_path = BASE_DIR / "tmp.json"
+tmp_json1 = json.dumps(dict1,indent=2)
+tmp_json4 = json.dumps(dict1,ensure_ascii=False,indent=2)
+print(tmp_json1)
+print(tmp_json4)
+
+dict2 = {"名字":"张三"}
+tmp_json2 = json.dumps(dict2,ensure_ascii=False,indent=2)
+tmp_json3 = json.dumps(dict2,indent=2)
+print(tmp_json2)
+print(tmp_json3)
+
+"""
+🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
+记死三点：① 读写文本永远带 encoding="utf-8"，不带在 Windows 上必乱码；② 存中文 json 永远带 ensure_ascii=False；③ 小文件用 read_text/write_text 一把梭，大文件才逐行读
+"""
+
+print("=====模块与导入========")
