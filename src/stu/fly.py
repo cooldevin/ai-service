@@ -1,4 +1,6 @@
 import math
+import time
+from asyncio import sleep
 from statistics import mean, geometric_mean, harmonic_mean
 
 name = "张三"
@@ -461,3 +463,75 @@ print("==========================")
 故意把 await asyncio.sleep(1) 的 await 去掉，运行看它报什么警告——认识“协程没 await 不执行”这个最常见的坑的脸
 """
 
+import asyncio
+
+async def say(word,delay):
+    await asyncio.sleep(delay)
+    print(word)
+
+
+async def run_concurrent():
+    start= time.perf_counter()
+    await asyncio.gather(
+        say("你好", 1),
+        say("世界", 2),
+    )
+    print(f"并发总耗时：{time.perf_counter() - start:.2f} 秒")
+
+
+async def run_serial():
+    start = time.perf_counter()
+    await say("你好",1)
+    await say("世界",2)
+    print(f"串行总耗时：{time.perf_counter() - start:.2f} 秒")
+
+async def say_without_await(word, delay):
+    asyncio.sleep(delay)
+    print(word)
+
+"""
+public Map<String, Integer> countLongWords(List<String> lines) {
+    Map<String, Integer> counts = new HashMap<>();
+    for (String line : lines) {
+        for (String w : line.trim().split("\\s+")) {
+            String word = w.toLowerCase();
+            if (word.length() >= 4) {
+                counts.put(word, counts.getOrDefault(word, 0) + 1);
+            }
+        }
+    }
+    return counts;
+}
+"""
+lines = ["Java is great", "Python is great too", "Java and Python"]
+def count_long_words(lines):
+    counts = {}
+    for word in lines:
+        ws = str(word).split(" ")
+        Counter(ws).most_common()
+        for w in ws:
+            if len(w)>=4:
+                counts[w] = counts.get(w,0)+1
+    return counts
+
+cn = count_long_words(lines)
+print(cn)
+# 参数：list
+# 定义一个map
+# 循环list 分割list中的字符串 转为小写 当字符串长度大于4时  map的key = 当前字符串  value = 出现的次数
+# 返回map
+
+async def run_missing_await():
+    start = time.perf_counter()
+    await say_without_await("你好", 1)
+    print(f"漏写 await 总耗时：{time.perf_counter() - start:.4f} 秒")
+
+if __name__ == "__main__":
+    print("=== 43. 并发 gather ===")
+    asyncio.run(run_concurrent())
+
+    print("\n=== 44. 串行 await ===")
+    asyncio.run(run_serial())
+
+    print("\n=== 漏写 await 警告演示 ===")
+    asyncio.run(run_missing_await())
