@@ -4,8 +4,8 @@
   "chunks": [
     {
       "chunk_id": 0,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "```bash\n# 1. ½¡¿µ¼ì²é\ncurl http://127.0.0.1:8000/health\n\n# 2. µ÷ÓÃ /hello ½Ó¿Ú\ncurl -X POST http://127.0.0.1:8000/hello \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"world\"}'\n  \n# 3.Í¨¹ıuser_id²éÑ¯ÓÃ»§ĞÅÏ¢\ncurl http://127.0.0.1:8000/users/1\n# 4.²éÑ¯ÓÃ»§·ÖÒ³ĞÅÏ¢\ncurl \"http://127.0.0.1:8000/users/pageList?page=1&size=10\"",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "```bash\n# 1. å¥åº·æ£€æŸ¥\ncurl http://127.0.0.1:8000/health\n\n# 2. è°ƒç”¨ /hello æ¥å£\ncurl -X POST http://127.0.0.1:8000/hello \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"world\"}'\n  \n# 3.é€šè¿‡user_idæŸ¥è¯¢ç”¨æˆ·ä¿¡æ¯\ncurl http://127.0.0.1:8000/users/1\n# 4.æŸ¥è¯¢ç”¨æˆ·åˆ†é¡µä¿¡æ¯\ncurl \"http://127.0.0.1:8000/users/pageList?page=1&size=10\"",
       "char_start": 9,
       "char_end": 317,
       "vector": [
@@ -526,8 +526,8 @@
     },
     {
       "chunk_id": 1,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "#4.ĞÂÔöÓÃ»§\n#Õı³£Çé¿öÏÂ£º\n  curl -X POST http://127.0.0.1:8000/create \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Carol\",\"age\":28,\"email\":\"carol@example.com\",\"role\":\"user\",\"address\":{\"city\":\"º¼Öİ\",\"street\":\"Î÷ºşÇøÎÄÒ»Î÷Â·\"}}'\n#Òì³£Çé¿öÏÂ£º\n  curl -X POST http://127.0.0.1:8000/create \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"C\",\"age\":-1,\"email\":\"carol@example.com\",\"role\":\"user\",\"address\":{\"city\":\"º¼Öİ\",\"street\":\"Î÷ºşÇøÎÄÒ»Î÷Â·\"}}'\n  \n# 5. ¶Ô»°½Ó¿Ú£¨µÚ 2 ÖÜ Day 1£©\ncurl -X POST http://127.0.0.1:8000/chat \\\n",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "#4.æ–°å¢ç”¨æˆ·\n#æ­£å¸¸æƒ…å†µä¸‹ï¼š\n  curl -X POST http://127.0.0.1:8000/create \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Carol\",\"age\":28,\"email\":\"carol@example.com\",\"role\":\"user\",\"address\":{\"city\":\"æ­å·\",\"street\":\"è¥¿æ¹–åŒºæ–‡ä¸€è¥¿è·¯\"}}'\n#å¼‚å¸¸æƒ…å†µä¸‹ï¼š\n  curl -X POST http://127.0.0.1:8000/create \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"C\",\"age\":-1,\"email\":\"carol@example.com\",\"role\":\"user\",\"address\":{\"city\":\"æ­å·\",\"street\":\"è¥¿æ¹–åŒºæ–‡ä¸€è¥¿è·¯\"}}'\n  \n# 5. å¯¹è¯æ¥å£ï¼ˆç¬¬ 2 å‘¨ Day 1ï¼‰\ncurl -X POST http://127.0.0.1:8000/chat \\\n",
       "char_start": 319,
       "char_end": 815,
       "vector": [
@@ -1048,8 +1048,8 @@
     },
     {
       "chunk_id": 2,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ÓÃÒ»¾ä»°½éÉÜ FastAPI\"}'\n# ·µ»Ø reply + model + input_tokens + output_tokens + duration_ms\n# Ä¬ÈÏ temperature=0.7£¬message ÏŞ 1-4000 ×Ö\n# Ã¿´ÎÕæÊµµ÷ÓÃÈÕÖ¾ÀïÓĞÒ»ĞĞ£ºllm_call model=... input_tokens=... output_tokens=... duration_ms=... cost=...\n\n# 6. Á÷Ê½¶Ô»°£¨µÚ 2 ÖÜ Day 2£©\ncurl -N -X POST http://127.0.0.1:8000/chat/stream \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ÓÃÈı¾ä»°½éÉÜ FastAPI\"}'\n# ·µ»Ø SSE£¬Ò»ĞĞĞĞ data: {\"content\": \"...\"}£¬×îºó data: [DONE]£»curl Òª¼Ó -N ²ÅÁ¢¿Ì¿´µ½Ã¿Ò»¶Î",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ç”¨ä¸€å¥è¯ä»‹ç» FastAPI\"}'\n# è¿”å› reply + model + input_tokens + output_tokens + duration_ms\n# é»˜è®¤ temperature=0.7ï¼Œmessage é™ 1-4000 å­—\n# æ¯æ¬¡çœŸå®è°ƒç”¨æ—¥å¿—é‡Œæœ‰ä¸€è¡Œï¼šllm_call model=... input_tokens=... output_tokens=... duration_ms=... cost=...\n\n# 6. æµå¼å¯¹è¯ï¼ˆç¬¬ 2 å‘¨ Day 2ï¼‰\ncurl -N -X POST http://127.0.0.1:8000/chat/stream \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ç”¨ä¸‰å¥è¯ä»‹ç» FastAPI\"}'\n# è¿”å› SSEï¼Œä¸€è¡Œè¡Œ data: {\"content\": \"...\"}ï¼Œæœ€å data: [DONE]ï¼›curl è¦åŠ  -N æ‰ç«‹åˆ»çœ‹åˆ°æ¯ä¸€æ®µ",
       "char_start": 815,
       "char_end": 1308,
       "vector": [
@@ -1570,8 +1570,8 @@
     },
     {
       "chunk_id": 3,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "# 6. Á÷Ê½¶Ô»°£¨µÚ 2 ÖÜ Day 2£©\ncurl -N -X POST http://127.0.0.1:8000/chat/stream \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ÓÃÈı¾ä»°½éÉÜ FastAPI\"}'\n# ·µ»Ø SSE£¬Ò»ĞĞĞĞ data: {\"content\": \"...\"}£¬×îºó data: [DONE]£»curl Òª¼Ó -N ²ÅÁ¢¿Ì¿´µ½Ã¿Ò»¶Î\n\n# 7. ½á¹¹»¯³éÈ¡£¨µÚ 2 ÖÜ Day 3£©\ncurl -X POST http://127.0.0.1:8000/extract \\\n-H \"Content-Type: application/json\" \\\n-d '{\"text\": \"ÕÅÈı£¬28Ëê£¬Javaºó¶Ë£¬10Äê¾­Ñé£¬Ïë×ªAI·½Ïò\"}'\n# ·µ»Ø¹Ì¶¨ 5 ×Ö¶Î {\"name\", \"age\", \"role\", \"years_experience\", \"target_direction\"}£»È±Ê§Ìî null£¬²»±àÊı×Ö£»½âÎöÊ§°Ü·µ»Ø 502",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "# 6. æµå¼å¯¹è¯ï¼ˆç¬¬ 2 å‘¨ Day 2ï¼‰\ncurl -N -X POST http://127.0.0.1:8000/chat/stream \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"ç”¨ä¸‰å¥è¯ä»‹ç» FastAPI\"}'\n# è¿”å› SSEï¼Œä¸€è¡Œè¡Œ data: {\"content\": \"...\"}ï¼Œæœ€å data: [DONE]ï¼›curl è¦åŠ  -N æ‰ç«‹åˆ»çœ‹åˆ°æ¯ä¸€æ®µ\n\n# 7. ç»“æ„åŒ–æŠ½å–ï¼ˆç¬¬ 2 å‘¨ Day 3ï¼‰\ncurl -X POST http://127.0.0.1:8000/extract \\\n-H \"Content-Type: application/json\" \\\n-d '{\"text\": \"å¼ ä¸‰ï¼Œ28å²ï¼ŒJavaåç«¯ï¼Œ10å¹´ç»éªŒï¼Œæƒ³è½¬AIæ–¹å‘\"}'\n# è¿”å›å›ºå®š 5 å­—æ®µ {\"name\", \"age\", \"role\", \"years_experience\", \"target_direction\"}ï¼›ç¼ºå¤±å¡« nullï¼Œä¸ç¼–æ•°å­—ï¼›è§£æå¤±è´¥è¿”å› 502",
       "char_start": 1087,
       "char_end": 1561,
       "vector": [
@@ -2092,8 +2092,8 @@
     },
     {
       "chunk_id": 4,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "# 7. ½á¹¹»¯³éÈ¡£¨µÚ 2 ÖÜ Day 3£©\ncurl -X POST http://127.0.0.1:8000/extract \\\n-H \"Content-Type: application/json\" \\\n-d '{\"text\": \"ÕÅÈı£¬28Ëê£¬Javaºó¶Ë£¬10Äê¾­Ñé£¬Ïë×ªAI·½Ïò\"}'\n# ·µ»Ø¹Ì¶¨ 5 ×Ö¶Î {\"name\", \"age\", \"role\", \"years_experience\", \"target_direction\"}£»È±Ê§Ìî null£¬²»±àÊı×Ö£»½âÎöÊ§°Ü·µ»Ø 502\n\n# 8. ¹¤¾ßµ÷ÓÃ¶Ô»°£¨µÚ 2 ÖÜ Day 4£©\ncurl -X POST http://127.0.0.1:8000/chat/tools \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"±±¾©½ñÌìÌìÆøÔõÃ´Ñù£¿Ë³±ãËãÒ»ÏÂ 128*46 µÈÓÚ¶àÉÙ£¿\"}'\n# ·µ»Ø reply + used_tools£»Ò»´ÎÎÊ´ğÀï get_weather ºÍ calculate Á½¸ö¹¤¾ß¶¼Ó¦±»µ÷µ½",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "# 7. ç»“æ„åŒ–æŠ½å–ï¼ˆç¬¬ 2 å‘¨ Day 3ï¼‰\ncurl -X POST http://127.0.0.1:8000/extract \\\n-H \"Content-Type: application/json\" \\\n-d '{\"text\": \"å¼ ä¸‰ï¼Œ28å²ï¼ŒJavaåç«¯ï¼Œ10å¹´ç»éªŒï¼Œæƒ³è½¬AIæ–¹å‘\"}'\n# è¿”å›å›ºå®š 5 å­—æ®µ {\"name\", \"age\", \"role\", \"years_experience\", \"target_direction\"}ï¼›ç¼ºå¤±å¡« nullï¼Œä¸ç¼–æ•°å­—ï¼›è§£æå¤±è´¥è¿”å› 502\n\n# 8. å·¥å…·è°ƒç”¨å¯¹è¯ï¼ˆç¬¬ 2 å‘¨ Day 4ï¼‰\ncurl -X POST http://127.0.0.1:8000/chat/tools \\\n-H \"Content-Type: application/json\" \\\n-d '{\"message\": \"åŒ—äº¬ä»Šå¤©å¤©æ°”æ€ä¹ˆæ ·ï¼Ÿé¡ºä¾¿ç®—ä¸€ä¸‹ 128*46 ç­‰äºå¤šå°‘ï¼Ÿ\"}'\n# è¿”å› reply + used_toolsï¼›ä¸€æ¬¡é—®ç­”é‡Œ get_weather å’Œ calculate ä¸¤ä¸ªå·¥å…·éƒ½åº”è¢«è°ƒåˆ°",
       "char_start": 1310,
       "char_end": 1786,
       "vector": [
@@ -2614,8 +2614,8 @@
     },
     {
       "chunk_id": 5,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "## ´óÄ£ĞÍµ÷ÓÃÊµ²â\n# ÎÂ¶ÈÊµÑé£¨Í¬Ò»ÎÊÌâ\"¸øÒ»¸ö Java ºó¶Ë×ª AI ·½ÏòµÄÑ§Ï°½¨Òé\"£¬Ã¿µµÅÜ 1 ´Î£©£º\n# temperature=0£º___£¨ÊÇ·ñÃ¿´Î¼¸ºõÒ»Ñù£©\n# temperature=0.7£º___\n# temperature=1.2£º___£¨ÊÇ·ñÃ¿´ÎËµ·¨¶¼²»Í¬£©\n# Á÷Ê½£ºÊ××ÖÑÓ³ÙÔ¼ ___ Ãë£¬×ÜÊ±³¤Ô¼ ___ Ãë£»/chat ×ÜºÄÊ±Ô¼ ___ ºÁÃë¡£½áÂÛ£ºÁ÷Ê½Ê¡Ê××ÖÊ±¼ä£¬²»Ê¡×ÜÊ±¼ä¡£\n```\n```bash\nenv²âÊÔ£ºuv run pytest\nLOG_LEVEL£ºÄ¬ÈÏINFO ,¸Ä ¡¾.env¡¿ ¼´¿É\nLLM_API_KEY£ºÒÑÌîDeepSeek key,Ö»ÔÚ±¾µØ.env,²»½ø²Ö¿â\n²Ö¿âÖ»±£Áô ¡¾.env.example¡¿ ÕæÊµ¡¾.env¡¿²»ÄÜÌá½»\n```\n```bash\n/extract ²âÊÔ½á¹û\nuv run uvicorn ai_service.main:app --reload",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "## å¤§æ¨¡å‹è°ƒç”¨å®æµ‹\n# æ¸©åº¦å®éªŒï¼ˆåŒä¸€é—®é¢˜\"ç»™ä¸€ä¸ª Java åç«¯è½¬ AI æ–¹å‘çš„å­¦ä¹ å»ºè®®\"ï¼Œæ¯æ¡£è·‘ 1 æ¬¡ï¼‰ï¼š\n# temperature=0ï¼š___ï¼ˆæ˜¯å¦æ¯æ¬¡å‡ ä¹ä¸€æ ·ï¼‰\n# temperature=0.7ï¼š___\n# temperature=1.2ï¼š___ï¼ˆæ˜¯å¦æ¯æ¬¡è¯´æ³•éƒ½ä¸åŒï¼‰\n# æµå¼ï¼šé¦–å­—å»¶è¿Ÿçº¦ ___ ç§’ï¼Œæ€»æ—¶é•¿çº¦ ___ ç§’ï¼›/chat æ€»è€—æ—¶çº¦ ___ æ¯«ç§’ã€‚ç»“è®ºï¼šæµå¼çœé¦–å­—æ—¶é—´ï¼Œä¸çœæ€»æ—¶é—´ã€‚\n```\n```bash\nenvæµ‹è¯•ï¼šuv run pytest\nLOG_LEVELï¼šé»˜è®¤INFO ,æ”¹ ã€.envã€‘ å³å¯\nLLM_API_KEYï¼šå·²å¡«DeepSeek key,åªåœ¨æœ¬åœ°.env,ä¸è¿›ä»“åº“\nä»“åº“åªä¿ç•™ ã€.env.exampleã€‘ çœŸå®ã€.envã€‘ä¸èƒ½æäº¤\n```\n```bash\n/extract æµ‹è¯•ç»“æœ\nuv run uvicorn ai_service.main:app --reload",
       "char_start": 1788,
       "char_end": 2201,
       "vector": [
@@ -3136,8 +3136,8 @@
     },
     {
       "chunk_id": 6,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "http://127.0.0.1:8000/extract\n  ÊäÈë:\n  {\"text\": \"ÕÅÈı£¬28Ëê£¬Javaºó¶Ë£¬10Äê¾­Ñé£¬Ïë×ªAI·½Ïò\"}\n  Êä³ö£º\n  {\n    \"name\": \"ÀîËÄ\",\n    \"age\": null,\n    \"role\": \"Ç°¶Ë¹¤³ÌÊ¦\",\n    \"years_experience\": 5,\n    \"target_direction\": \"È«Õ»\"\n  }\n  ÊäÈë£º{\"text\": \"ÀîËÄÊÇÒ»Ãû5Äê¾­ÑéµÄÇ°¶Ë¹¤³ÌÊ¦£¬Ä¿±êÊÇÈ«Õ»\"}\n  Êä³ö£º{\n  \"name\": \"ÀîËÄ\",\n  \"age\": null,\n  \"role\": \"Ç°¶Ë¹¤³ÌÊ¦\",\n  \"years_experience\": 5,\n  \"target_direction\": \"È«Õ»\"\n  }\n  ÊäÈë£º{\"text\": \"ÍõÎå£¬35Ëê£¬×öÁË8Äê²âÊÔ£¬Ïë×ªAI²âÊÔ\"}\n  Êä³ö£º {\n        \"name\": \"ÍõÎå\",\n        \"age\": 35,\n        \"role\": \"²âÊÔ\",\n        \"years_experience\": 8,\n",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "http://127.0.0.1:8000/extract\n  è¾“å…¥:\n  {\"text\": \"å¼ ä¸‰ï¼Œ28å²ï¼ŒJavaåç«¯ï¼Œ10å¹´ç»éªŒï¼Œæƒ³è½¬AIæ–¹å‘\"}\n  è¾“å‡ºï¼š\n  {\n    \"name\": \"æå››\",\n    \"age\": null,\n    \"role\": \"å‰ç«¯å·¥ç¨‹å¸ˆ\",\n    \"years_experience\": 5,\n    \"target_direction\": \"å…¨æ ˆ\"\n  }\n  è¾“å…¥ï¼š{\"text\": \"æå››æ˜¯ä¸€å5å¹´ç»éªŒçš„å‰ç«¯å·¥ç¨‹å¸ˆï¼Œç›®æ ‡æ˜¯å…¨æ ˆ\"}\n  è¾“å‡ºï¼š{\n  \"name\": \"æå››\",\n  \"age\": null,\n  \"role\": \"å‰ç«¯å·¥ç¨‹å¸ˆ\",\n  \"years_experience\": 5,\n  \"target_direction\": \"å…¨æ ˆ\"\n  }\n  è¾“å…¥ï¼š{\"text\": \"ç‹äº”ï¼Œ35å²ï¼Œåšäº†8å¹´æµ‹è¯•ï¼Œæƒ³è½¬AIæµ‹è¯•\"}\n  è¾“å‡ºï¼š {\n        \"name\": \"ç‹äº”\",\n        \"age\": 35,\n        \"role\": \"æµ‹è¯•\",\n        \"years_experience\": 8,\n",
       "char_start": 2203,
       "char_end": 2698,
       "vector": [
@@ -3658,8 +3658,8 @@
     },
     {
       "chunk_id": 7,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "        \"target_direction\": \"AI²âÊÔ\"\n  }\n  ÊäÈë£º{\"text\": \"ÕÔÁù£¬Java¿ª·¢£¬Ã»Ğ´¼¸Äê¾­Ñé£¬ÏëÑ§´óÄ£ĞÍ\"}\n  Êä³ö£º {\n    \"name\": \"ÕÔÁù\",\n    \"age\": null,\n    \"role\": \"Java¿ª·¢\",\n    \"years_experience\": null,\n    \"target_direction\": \"´óÄ£ĞÍ\"\n  }\nÊäÈë£º{\"text\": \"³ÂÆß£¬40Ëê£¬¼Ü¹¹Ê¦£¬15Äê¾­Ñé£¬Ä¿±êÊÇAI¼Ü¹¹Ê¦\"}\nÊä³ö£º {\n      \"name\": \"³ÂÆß\",\n      \"age\": 40,\n      \"role\": \"¼Ü¹¹Ê¦\",\n      \"years_experience\": 15,\n      \"target_direction\": \"AI¼Ü¹¹Ê¦\"\n  }",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "        \"target_direction\": \"AIæµ‹è¯•\"\n  }\n  è¾“å…¥ï¼š{\"text\": \"èµµå…­ï¼ŒJavaå¼€å‘ï¼Œæ²¡å†™å‡ å¹´ç»éªŒï¼Œæƒ³å­¦å¤§æ¨¡å‹\"}\n  è¾“å‡ºï¼š {\n    \"name\": \"èµµå…­\",\n    \"age\": null,\n    \"role\": \"Javaå¼€å‘\",\n    \"years_experience\": null,\n    \"target_direction\": \"å¤§æ¨¡å‹\"\n  }\nè¾“å…¥ï¼š{\"text\": \"é™ˆä¸ƒï¼Œ40å²ï¼Œæ¶æ„å¸ˆï¼Œ15å¹´ç»éªŒï¼Œç›®æ ‡æ˜¯AIæ¶æ„å¸ˆ\"}\nè¾“å‡ºï¼š {\n      \"name\": \"é™ˆä¸ƒ\",\n      \"age\": 40,\n      \"role\": \"æ¶æ„å¸ˆ\",\n      \"years_experience\": 15,\n      \"target_direction\": \"AIæ¶æ„å¸ˆ\"\n  }",
       "char_start": 2698,
       "char_end": 3078,
       "vector": [
@@ -4180,8 +4180,8 @@
     },
     {
       "chunk_id": 8,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "http://127.0.0.1:8000/chat/tools\n  ÊäÈë£º{\"message\": \"ÉÏº£½ñÌìÌìÆøÔõÃ´Ñù£¿\"}\n  Êä³ö£º{\n        \"reply\": \"ÉÏº£½ñÌìÌìÆøÇé¿öÈçÏÂ£º\\n\\n- **ÌìÆø**£ºÑÌö²£¨Smoky haze£©\\n- **ÆøÎÂ**£º16¡ãC£¨Ìå¸Ğ 14¡ãC£©\\n- **·çËÙ**£º9 km/h\\n\\nÌìÆøÓĞÑÌö²£¬ÆøÎÂÆ«Á¹£¬Ìå¸Ğ±ÈÊµ¼ÊÎÂ¶ÈÂÔµÍ¡£³öÃÅ½¨Òé´÷¿ÚÕÖ£¬±ÈÊµ¼ÊÎÂ¶È¶à´©Ò»µã¡£\",\n        \"used_tools\": [\n        {\n        \"tool\": \"get_weather\",\n        \"args\": {\n        \"city\": \"ÉÏº£\"}}]}\n  ÊäÈë£º{\"message\": \"128*46 µÈÓÚ¶àÉÙ£¿\"}\n  Êä³ö£º {\n    \"reply\": \"128 ¡Á 46 = **5888**\",\n    \"used_tools\": [\n    {\n    \"tool\": \"calculate\",\n    \"args\": {\n    \"expression\": \"128*46\"}}]}",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "http://127.0.0.1:8000/chat/tools\n  è¾“å…¥ï¼š{\"message\": \"ä¸Šæµ·ä»Šå¤©å¤©æ°”æ€ä¹ˆæ ·ï¼Ÿ\"}\n  è¾“å‡ºï¼š{\n        \"reply\": \"ä¸Šæµ·ä»Šå¤©å¤©æ°”æƒ…å†µå¦‚ä¸‹ï¼š\\n\\n- **å¤©æ°”**ï¼šçƒŸéœ¾ï¼ˆSmoky hazeï¼‰\\n- **æ°”æ¸©**ï¼š16Â°Cï¼ˆä½“æ„Ÿ 14Â°Cï¼‰\\n- **é£é€Ÿ**ï¼š9 km/h\\n\\nå¤©æ°”æœ‰çƒŸéœ¾ï¼Œæ°”æ¸©åå‡‰ï¼Œä½“æ„Ÿæ¯”å®é™…æ¸©åº¦ç•¥ä½ã€‚å‡ºé—¨å»ºè®®æˆ´å£ç½©ï¼Œæ¯”å®é™…æ¸©åº¦å¤šç©¿ä¸€ç‚¹ã€‚\",\n        \"used_tools\": [\n        {\n        \"tool\": \"get_weather\",\n        \"args\": {\n        \"city\": \"ä¸Šæµ·\"}}]}\n  è¾“å…¥ï¼š{\"message\": \"128*46 ç­‰äºå¤šå°‘ï¼Ÿ\"}\n  è¾“å‡ºï¼š {\n    \"reply\": \"128 Ã— 46 = **5888**\",\n    \"used_tools\": [\n    {\n    \"tool\": \"calculate\",\n    \"args\": {\n    \"expression\": \"128*46\"}}]}",
       "char_start": 3080,
       "char_end": 3574,
       "vector": [
@@ -4702,8 +4702,8 @@
     },
     {
       "chunk_id": 9,
-      "heading": "ÑéÖ¤½Ó¿Ú",
-      "text": "uv run pytest -v È«ÂÌ\n```",
+      "heading": "éªŒè¯æ¥å£",
+      "text": "uv run pytest -v å…¨ç»¿\n```",
       "char_start": 3580,
       "char_end": 3603,
       "vector": [

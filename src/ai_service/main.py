@@ -304,3 +304,40 @@ async def chat_endpoint(req: ChatRequest):
             {"role": "user", "content": req.message},
         ]
         return await llm.chat_with_tools(messages)
+
+from ai_service.rag.qa import answer_question
+
+
+class SourceRef(BaseModel):
+    """一条引用：答案里的[资料 N]对应库里的哪一块、分数多少。"""
+    chunk_id: int
+    heading: str
+    score: float
+
+class AskRequest(BaseModel):
+    """问答请求：问题 + 可选的 Top-K 和阈值，不传就用 qa.py 里的默认值。"""
+    question: str = Field(min_length=1, max_length=1000)
+    top_k: int = 3
+    min_score: float = 0.3
+
+
+class AskResponse(BaseModel):
+    """问答响应：答案 + 是否拒答 + 引用列表 + 模型用量。"""
+    answer: str
+    refused: bool
+    sources: list[SourceRef] = []
+    model: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    duration_ms: int = 0
+
+
+@app.post("/ask", response_model=AskResponse)
+async def ask_endpoint(req: AskRequest):
+    """知识库问答：查库 -> 拼 Prompt -> 调模型，答案带引用，库里没有就拒答。"""
+    try:
+        async with _llm_sem:
+            result = await answer_question(req.question, top_k=req.top_k, min_score=req.min_score)
+        return AskResponse(**result)
+    except RuntimeError:
+        raise HTTPException(status_code=503, detail="模型暂时不可用，请稍后重试")

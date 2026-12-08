@@ -90,7 +90,8 @@ class JsonVectorStore:
             "chunks": [asdict(c) for c in self.chunks],
         }
         # `ensure_ascii=False` 让中文原样输出而不是被转义成 `\u4e2d\u6587`；`indent=2` 美化缩进方便肉眼检查文件
-        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+        # 显式指定 `encoding="utf-8"`，避免 Windows 默认用 GBK 写入导致 `load()` 按 UTF-8 读取时报错
+        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     @classmethod
     def load(cls, path: str | Path = "data/rag_index.json") -> "JsonVectorStore":

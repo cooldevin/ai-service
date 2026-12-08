@@ -508,8 +508,8 @@ def count_long_words(lines):
     counts = {}
     for word in lines:
         ws = str(word).split(" ")
-        Counter(ws).most_common()
         for w in ws:
+            w = w.lower()
             if len(w)>=4:
                 counts[w] = counts.get(w,0)+1
     return counts

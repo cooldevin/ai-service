@@ -1,4 +1,5 @@
-from .chunking import chunk_document
+# from .chunking import chunk_document
+from ai_service.rag.chunking import chunk_document
 from .embeddings import MODEL_NAME
 
 print(MODEL_NAME)

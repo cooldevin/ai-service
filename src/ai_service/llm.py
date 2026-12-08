@@ -37,12 +37,7 @@ logger = logging.getLogger("ai-service.llm")
 _client: AsyncOpenAI | None = None
 
 
-def get_client() -> AsyncOpenAI(
-    api_key=settings.llm_api_key,
-    base_url = settings.llm_base_url,
-    timeout=30.0,
-    max_retries = 0
-):
+def get_client() -> AsyncOpenAI:
     """
     【业务含义】：获取大模型异步客户端（懒加载单例）。
     【为什么这么写（懒加载 Lazy Initialization）】：
@@ -56,7 +51,12 @@ def get_client() -> AsyncOpenAI(
         if not settings.llm_api_key:
             # 快速失败（Fail-Fast）：给出明确中文排障提示，而不是让 SDK 报晦涩的鉴权异常
             raise RuntimeError("LLM_API_KEY 未配置：先在 .env 里填上deepseek Key")
-        _client = AsyncOpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
+        _client = AsyncOpenAI(
+            api_key=settings.llm_api_key,
+            base_url=settings.llm_base_url,
+            timeout=30.0,
+            max_retries=0,
+        )
     return _client
 
 
